@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Recorder</title>
+</head>
+<body>
+  <h2>Record your voice</h2>
+  
+
+  <input type="hidden" id="filename" placeholder="" value="A1">
+  <button id="start">Start Recording</button><br>
+  <button id="stop" disabled>Stop Recording</button><br>
+  <audio id="audio" controls></audio>
+
+
+  <script>
+    let mediaRecorder;
+    let audioChunks = [];
+
+    document.getElementById('start').onclick = async function() {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.start();
+
+      mediaRecorder.addEventListener("dataavailable", event => {
+        audioChunks.push(event.data);
+      });
+
+      mediaRecorder.addEventListener("stop", () => {
+        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        document.getElementById('audio').src = audioUrl;
+		const filename = document.getElementById('filename').value.trim();
+        const formData = new FormData();
+        formData.append('audio', audioBlob, 'recording.wav');
+		formData.append('filename', filename);  // Passing textbox value
+        fetch('upload_rec.php', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+          console.log(data);
+          //alert('Audio saved!');
+        })
+        .catch(error => {
+          console.error(error);
+          //alert('Failed to save audio.');
+        });
+      });
+
+      document.getElementById('start').disabled = true;
+      document.getElementById('stop').disabled = false;
+    };
+
+    document.getElementById('stop').onclick = function() {
+      mediaRecorder.stop();
+      document.getElementById('start').disabled = false;
+      document.getElementById('stop').disabled = true;
+    };
+  </script>
+</body>
+</html>

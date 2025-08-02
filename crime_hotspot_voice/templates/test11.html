@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Save Page as Image</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    #capture {
+      border: 2px solid #ccc;
+      padding: 20px;
+      display: inline-block;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="capture">
+  <h1>Hello!</h1>
+  <p>This is the part of the page that will be saved as an image.</p>
+</div>
+
+<button onclick="saveAsImage()">Save as Image</button>
+
+<script>
+function saveAsImage() {
+  html2canvas(document.getElementById("capture")).then(function(canvas) {
+    const link = document.createElement("a");
+    link.download = "webpage_image.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>

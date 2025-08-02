@@ -1,0 +1,1 @@
+START chrome file:///C:\Projects\crime_hotspot_voice/templates/mydirection2.html

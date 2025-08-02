@@ -1,0 +1,13 @@
+<script language="javascript">
+	function getVoice()
+	{
+	var mob=document.getElementById("t1").value;
+	var bc=document.getElementById("bc").value;
+	window.location.href="http://iotcloud.co.in/testsms/sms.php?sms=crimevoice&name=User&mess=Voice Message&mobile="+mob+"&bc="+bc;
+	}
+	</script>
+		
+	</div>
+	
+</body>
+</html>

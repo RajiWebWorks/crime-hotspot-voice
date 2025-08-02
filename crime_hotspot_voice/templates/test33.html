@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Screenshot</title>
+</head>
+<body>
+  <button onclick="startAutoScreenshot()">Start Auto Screenshot</button>
+  <canvas id="screenshotCanvas" style="border: 1px solid black;"></canvas>
+
+  <script>
+    async function startAutoScreenshot() {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+      const video = document.createElement("video");
+      video.srcObject = stream;
+
+      video.onloadedmetadata = () => {
+        video.play();
+        setTimeout(() => {
+          const canvas = document.getElementById("screenshotCanvas");
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+          // Optional: download the image automatically
+          const image = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = image;
+          a.download = "screenshot.png";
+          a.click();
+
+          stream.getTracks().forEach(track => track.stop());
+        }, 1000); // 1 second delay
+      };
+    }
+  </script>
+</body>
+</html>
